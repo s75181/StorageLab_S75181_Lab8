@@ -32,9 +32,29 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<android.widget.Button>(R.id.btnTask3)
             .setOnClickListener {
-                startActivity(
-                    Intent(this, Task3Activity::class.java)
+                startActivity(Intent(this, Task3Activity::class.java)
                 )
             }
+
+        findViewById<Button>(R.id.btnTask4).setOnClickListener {
+            startActivity(Intent(this, Task4Activity::class.java)
+            )
+        }
+
+        findViewById<Button>(R.id.btnTask5).setOnClickListener {
+            startActivity(Intent(this, Task5Activity::class.java))
+        }
+
+        findViewById<Button>(R.id.btnTask6).setOnClickListener {
+            startActivity(Intent(this, Task6Activity::class.java))
+        }
+
+        findViewById<Button>(R.id.btnTask7).setOnClickListener {
+            startActivity(Intent(this, Task7Activity::class.java))
+        }
+
+        findViewById<Button>(R.id.btnTask8).setOnClickListener {
+            startActivity(Intent(this, Task8Activity::class.java))
+        }
     }
 }
