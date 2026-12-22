@@ -19,7 +19,6 @@ class Task8Activity : AppCompatActivity() {
     }
 
     private fun show(msg: String) {
-        b.tvOutput.append("$msg\n")
         Log.d("LAB", msg)
     }
 
@@ -76,20 +75,11 @@ class Task8Activity : AppCompatActivity() {
                 null,
                 null,
                 "id DESC"
-            ).use { cursor ->
 
-                var count = 0
-
-                while (cursor.moveToNext()) {
-
-                    val id = cursor.getInt(0)
-                    val email = cursor.getString(1)
 
                     show("$id : $email")
-                    count++
                 }
 
-                show("Total results: $count")
             }
         }
 
@@ -101,20 +91,15 @@ class Task8Activity : AppCompatActivity() {
             db.rawQuery(
                 "SELECT id, email FROM students",
                 null
-            ).use { cursor ->
 
                 try {
-                    show(cursor.getString(1))
 
                 } catch (e: Exception) {
-                    show("Error 1: ${e.javaClass.simpleName}")
                 }
 
                 try {
-                    cursor.getColumnIndexOrThrow("nama")
 
                 } catch (e: Exception) {
-                    show("Error 2: ${e.javaClass.simpleName}")
                 }
             }
         }
@@ -124,13 +109,6 @@ class Task8Activity : AppCompatActivity() {
 
             b.tvOutput.text = ""
 
-            val keyword = b.etSearch.text.toString().trim()
-
-            if (keyword.isEmpty()) {
-                show("Please enter a student name")
-                b.lvStudents.adapter = null
-                return@setOnClickListener
-            }
 
             val results = helper.search(keyword)
 
@@ -156,7 +134,6 @@ class Task8Activity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        super.onDestroy()
         helper.close()
     }
 }

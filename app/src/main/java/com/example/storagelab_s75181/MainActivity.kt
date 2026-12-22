@@ -3,8 +3,8 @@ package com.example.storagelab_s75181
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
-import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
@@ -12,7 +12,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
@@ -31,40 +30,11 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, Task2Activity::class.java))
         }
 
-        findViewById<Button>(R.id.btnTask3).setOnClickListener {
-            startActivity(Intent(this, Task3Activity::class.java))
-        }
-
-        findViewById<Button>(R.id.btnTask4).setOnClickListener {
-            startActivity(Intent(this, Task4Activity::class.java))
-        }
-
-        findViewById<Button>(R.id.btnTask5).setOnClickListener {
-            startActivity(Intent(this, Task5Activity::class.java))
-        }
-
-        findViewById<Button>(R.id.btnTask6).setOnClickListener {
-            startActivity(Intent(this, Task6Activity::class.java))
-        }
-
-        findViewById<Button>(R.id.btnTask7).setOnClickListener {
-            startActivity(Intent(this, Task7Activity::class.java))
-        }
-
-        findViewById<Button>(R.id.btnTask8).setOnClickListener {
-            startActivity(Intent(this, Task8Activity::class.java))
-        }
-
-        findViewById<Button>(R.id.btnTask9).setOnClickListener {
-            startActivity(Intent(this, Task9Activity::class.java))
-        }
-
-        findViewById<Button>(R.id.btnTask10).setOnClickListener {
-            startActivity(Intent(this, Task10Activity::class.java))
-        }
-
-        findViewById<Button>(R.id.btnTask11).setOnClickListener {
-            startActivity(Intent(this, Task11Activity::class.java))
-        }
+        findViewById<android.widget.Button>(R.id.btnTask3)
+            .setOnClickListener {
+                startActivity(
+                    Intent(this, Task3Activity::class.java)
+                )
+            }
     }
 }
